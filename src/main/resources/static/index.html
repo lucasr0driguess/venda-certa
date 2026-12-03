@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VendaCerta</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="#products" aria-label="VendaCerta - início">VendaCerta</a>
+    <nav aria-label="Navegação principal">
+        <a href="#products" data-section-link="products">Produtos</a>
+        <a href="#inventory" data-section-link="inventory">Estoque</a>
+        <a href="#sales" data-section-link="sales">Vendas</a>
+        <a href="#reports" data-section-link="reports">Relatórios</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+    <section id="products" class="app-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Cadastro ativo</p>
+                <h1>Produtos</h1>
+            </div>
+            <button id="new-product" class="button primary" type="button">Novo produto</button>
+        </div>
+
+        <form id="search-form" class="search" role="search">
+            <label for="search">Pesquisar por nome</label>
+            <div class="field-row">
+                <input id="search" name="search" type="search" maxlength="120" placeholder="Digite o nome do produto">
+                <button class="button secondary" type="submit">Pesquisar</button>
+                <button id="clear-search" class="button ghost" type="button">Limpar</button>
+            </div>
+        </form>
+
+        <div id="product-empty" class="empty-state" hidden>
+            <h2>Nenhum produto encontrado</h2>
+            <p>Cadastre um produto ou altere os termos da pesquisa.</p>
+        </div>
+
+        <div id="product-table-wrapper" class="table-wrapper" hidden>
+            <table>
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Código de barras</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Estoque mínimo</th>
+                    <th class="actions-column">Ações</th>
+                </tr>
+                </thead>
+                <tbody id="product-list"></tbody>
+            </table>
+        </div>
+
+        <section id="product-editor" class="panel" hidden aria-labelledby="form-title">
+            <div class="section-heading compact">
+                <h2 id="form-title">Cadastrar produto</h2>
+                <button id="close-editor" class="button ghost" type="button">Fechar</button>
+            </div>
+            <form id="product-form" novalidate>
+                <input id="product-id" type="hidden">
+                <div class="form-grid">
+                    <label>Nome
+                        <input id="name" name="name" maxlength="120" required>
+                        <span class="field-error" data-error-for="name"></span>
+                    </label>
+                    <label>Código de barras
+                        <input id="barcode" name="barcode" maxlength="64" required>
+                        <span class="field-error" data-error-for="barcode"></span>
+                    </label>
+                    <label>Preço
+                        <input id="price" name="price" type="number" min="0.01" step="0.01" required>
+                        <span class="field-error" data-error-for="price"></span>
+                    </label>
+                    <label>Estoque mínimo
+                        <input id="minimumStock" name="minimumStock" type="number" min="0" step="1" required>
+                        <span class="field-error" data-error-for="minimumStock"></span>
+                    </label>
+                    <label class="full-width">Descrição
+                        <textarea id="description" name="description" maxlength="500" rows="3"></textarea>
+                        <span class="field-error" data-error-for="description"></span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button class="button primary" type="submit">Salvar</button>
+                    <button id="cancel-editor" class="button secondary" type="button">Cancelar</button>
+                </div>
+            </form>
+        </section>
+    </section>
+
+    <section id="inventory" class="app-section" hidden>
+        <p class="eyebrow">Módulo</p>
+        <h1>Estoque</h1>
+        <div class="empty-state"><p>O gerenciamento de estoque será disponibilizado em uma próxima etapa.</p></div>
+    </section>
+
+    <section id="sales" class="app-section" hidden>
+        <p class="eyebrow">Módulo</p>
+        <h1>Vendas</h1>
+        <div class="empty-state"><p>O gerenciamento de vendas será disponibilizado em uma próxima etapa.</p></div>
+    </section>
+
+    <section id="reports" class="app-section" hidden>
+        <p class="eyebrow">Módulo</p>
+        <h1>Relatórios</h1>
+        <div class="empty-state"><p>Os relatórios serão disponibilizados em uma próxima etapa.</p></div>
+    </section>
+</main>
+
+<dialog id="delete-dialog">
+    <form method="dialog">
+        <h2>Excluir produto?</h2>
+        <p id="delete-message">O produto será retirado do cadastro ativo.</p>
+        <div class="form-actions">
+            <button id="confirm-delete" class="button danger" value="confirm" type="submit">Confirmar exclusão</button>
+            <button id="cancel-delete" class="button secondary" value="cancel" type="submit">Cancelar</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+
+schema: spec-driven
+
+context: |
+  # Projeto
+
+  Nome: VendaCerta.
+
+  Descrição: Sistema de controle de estoque e vendas
+  destinado a pequenos estabelecimentos comerciais.
+
+  Objetivo: Facilitar o gerenciamento de produtos,
+  movimentações de estoque, vendas e relatórios.
+
+  # Metodologia
+
+  - Spec-Driven Development (SDD).
+  - OpenSpec para gerenciamento de especificações.
+  - Codex como agente de desenvolvimento.
+  - Git para controle de versão.
+
+  # Stack tecnológica
+
+  Backend:
+  - Java 17.
+  - Spring Boot 4.
+  - Spring MVC.
+  - Spring Data JPA.
+  - Hibernate.
+  - Jakarta Bean Validation.
+  - Maven para gerenciamento de dependências e build.
+
+  Frontend:
+  - HTML5.
+  - CSS3.
+  - JavaScript.
+  - Cliente estático consumindo a API REST.
+
+  Banco de dados:
+  - MySQL.
+  - MySQL Connector/J.
+
+  Testes:
+  - JUnit.
+  - Mockito.
+  - Spring Boot Test.
+  - MockMvc para testes dos controllers.
+
+  # Arquitetura
+
+  - Arquitetura monolítica.
+  - Padrão Model-View-Controller (MVC).
+  - API REST com cliente HTML, CSS e JavaScript.
+  - Separação clara de responsabilidades.
+  - Priorizar simplicidade e facilidade de manutenção.
+
+  Model:
+  - Entidades de domínio.
+  - Regras de negócio.
+  - Serviços de aplicação.
+  - Repositórios de persistência.
+
+  View:
+  - Páginas HTML estáticas que consomem a API REST.
+  - Estilização com CSS.
+  - Interatividade com JavaScript.
+  - Não implementar regras de negócio nas Views.
+
+  Controller:
+  - Receber requisições HTTP.
+  - Validar dados de entrada.
+  - Acionar os serviços de aplicação.
+  - Encaminhar resultados para as Views.
+  - Não concentrar regras de negócio nos Controllers.
+
+  # Padrões de desenvolvimento
+
+  - Aplicar princípios SOLID quando pertinentes.
+  - Priorizar KISS, DRY e YAGNI.
+  - Utilizar injeção de dependências por construtor.
+  - Utilizar BigDecimal para valores monetários.
+  - Utilizar jakarta.persistence para entidades JPA.
+  - Utilizar jakarta.validation para validações.
+  - Utilizar transações em operações que exigem atomicidade.
+  - Não armazenar credenciais no código-fonte.
+  - Não adicionar dependências sem necessidade.
+  - Respeitar as versões gerenciadas pelo Spring Boot.
+  - Não implementar funcionalidades fora do escopo aprovado.
+
+  # Módulos funcionais
+
+  - Gerenciamento de produtos.
+  - Gerenciamento de estoque.
+  - Gerenciamento de vendas.
+  - Gerenciamento de relatórios.
+
+  # Idioma e nomenclatura
+
+  - Documentação em português do Brasil.
+  - Interface do usuário em português do Brasil.
+  - Mensagens de validação em português do Brasil.
+  - Classes, métodos e variáveis em inglês.
+  - Classes utilizando PascalCase.
+  - Métodos e variáveis utilizando camelCase.
+  - Constantes utilizando UPPER_SNAKE_CASE.
+  - Pacotes Java utilizando letras minúsculas.
+
+rules:
+  proposal:
+    - Descrever claramente a motivação da mudança.
+    - Definir os objetivos e o escopo.
+    - Identificar funcionalidades fora do escopo.
+    - Identificar capacidades novas e modificadas.
+    - Identificar os impactos da mudança.
+    - Preservar a rastreabilidade com os requisitos originais.
+    - Identificar regras de negócio ainda não aprovadas.
+
+  specs:
+    - Organizar as especificações por capacidade funcional.
+    - Utilizar SHALL e MUST para requisitos obrigatórios.
+    - Utilizar cenários WHEN e THEN.
+    - Utilizar GIVEN quando houver precondições.
+    - Incluir cenários de sucesso, erro e valores-limite.
+    - Definir critérios de aceitação verificáveis.
+    - Descrever comportamentos observáveis do sistema.
+    - Evitar detalhes de implementação nas especificações.
+    - Preservar os requisitos existentes não afetados pela mudança.
+
+  design:
+    - Respeitar a arquitetura MVC.
+    - Definir as responsabilidades de cada camada.
+    - Utilizar a stack tecnológica definida no contexto.
+    - Justificar decisões arquiteturais relevantes.
+    - Identificar entidades e seus relacionamentos.
+    - Definir a estratégia de persistência.
+    - Definir a estratégia de validação de dados.
+    - Definir os limites das transações.
+    - Identificar riscos e alternativas.
+    - Incluir diagramas Mermaid quando contribuírem para o entendimento.
+    - Priorizar soluções simples e adequadas ao projeto.
+    - Não introduzir microsserviços ou frameworks desnecessários.
+
+  tasks:
+    - Dividir a implementação em tarefas pequenas e verificáveis.
+    - Utilizar checkboxes Markdown.
+    - Numerar as tarefas hierarquicamente.
+    - Organizar as tarefas por módulo e dependência.
+    - Identificar os requisitos atendidos por cada grupo.
+    - Incluir tarefas de Model, Controller e View quando aplicável.
+    - Incluir testes unitários e de integração.
+    - Definir como verificar a conclusão de cada tarefa.
+    - Incluir a execução dos testes com Maven.
+    - Incluir a revisão dos critérios de aceitação.
+    - Não incluir funcionalidades fora do escopo.
