@@ -16,8 +16,8 @@ vendas realizadas.
 - Consulta do histórico e dos detalhes das vendas.
 - Interface web responsiva consumindo uma API REST.
 
-O módulo de relatórios está previsto no planejamento OpenSpec e ainda se
-encontra em desenvolvimento.
+O módulo de relatórios está previsto no planejamento OpenSpec e ainda não foi
+implementado. Esta versão não possui autenticação nem cancelamento de vendas.
 
 ## Tecnologias
 
@@ -46,42 +46,71 @@ design, os requisitos e as tarefas da mudança atual estão em
 
 ## Pré-requisitos
 
-- JDK 17
+- JDK 17 ou superior, com `JAVA_HOME` apontando para o JDK
 - Maven 3.9 ou superior
-- MySQL em execução
+- Docker Desktop iniciado com containers Linux e Docker Compose disponível
+
+A aplicação roda no computador e o MySQL roda em um container Docker.
 
 ## Configuração do banco de dados
 
-Por padrão, a aplicação tenta acessar o banco `vendacerta` em
-`localhost:3306`, com o usuário `root` e senha vazia. Esses valores podem ser
-alterados pelas seguintes variáveis de ambiente:
+Na raiz do projeto, crie o arquivo local de configuração caso ele ainda não exista:
 
-| Variável | Valor padrão |
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Edite o `.env` e defina senhas próprias em `DB_PASSWORD` e
+`MYSQL_ROOT_PASSWORD`, substituindo os valores de exemplo.
+Se o arquivo já estiver configurado, preserve suas credenciais.
+
+| Variável | Configuração local com Docker |
 | --- | --- |
-| `DB_URL` | `jdbc:mysql://localhost:3306/vendacerta?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
-| `DB_USERNAME` | `root` |
-| `DB_PASSWORD` | vazio |
+| `DB_PORT` | `3307` |
+| `DB_URL` | `jdbc:mysql://localhost:3307/vendacerta?allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `DB_USERNAME` | `vendacerta` |
+| `DB_PASSWORD` | Senha do usuário da aplicação |
+| `MYSQL_ROOT_PASSWORD` | Senha administrativa do MySQL, usada pelo container |
 
-O Flyway cria e evolui o esquema automaticamente ao iniciar a aplicação.
+Se alterar `DB_PORT`, ajuste também a porta em `DB_URL`.
+O MySQL fica acessível somente em `127.0.0.1:3307` e utiliza o volume persistente
+`vendacerta_mysql-data`. Parar ou recriar o container preserva os dados.
+As variáveis de criação de usuário e senha são aplicadas na primeira
+inicialização do volume; editar o `.env` não altera senhas de um banco existente.
+
+O container cria o banco `vendacerta` e seus usuários. O Flyway cria e evolui
+as tabelas automaticamente ao iniciar a aplicação.
 
 ## Como executar
 
 Na raiz do projeto, execute:
 
-```bash
+```powershell
+docker compose up -d --wait
 mvn spring-boot:run
 ```
 
 Depois, acesse [http://localhost:8080](http://localhost:8080) no navegador.
+Mantenha o terminal aberto enquanto utiliza a aplicação.
+
+Para conferir o banco, execute `docker compose ps`. Para encerrar a aplicação,
+pressione `Ctrl+C`; em seguida, pare o banco com `docker compose stop`.
+
+Mais detalhes: [MySQL no Docker](docs/docker.md) e
+[utilização de Estoque e Vendas](docs/estoque-vendas.md).
 
 ## Como executar os testes
 
-```bash
-mvn test
+```powershell
+mvn verify
 ```
 
 Os testes usam um banco H2 isolado e não alteram os dados do MySQL configurado
 para o ambiente de desenvolvimento.
+O comando compila, executa os testes e gera o JAR em `target/`.
+A suíte cobre validações, persistência, API, rollback de operações e vendas
+concorrentes. A validação contra MySQL real e a conferência visual das telas
+complementam os testes automatizados.
 
 ## Estrutura principal
 
