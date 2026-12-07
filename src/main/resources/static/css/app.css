@@ -12,7 +12,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; }
-button, input, textarea { font: inherit; }
+button, input, textarea, select { font: inherit; }
 
 .topbar {
     display: flex;
@@ -58,14 +58,29 @@ h1 { margin-bottom: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .field-row { display: flex; gap: .6rem; }
 .field-row input { flex: 1; }
 
-input, textarea {
+input, textarea, select {
     width: 100%;
     border: 1px solid #aebdb4;
     border-radius: .5rem;
     padding: .7rem .75rem;
     background: #fff;
+    color: inherit;
+    min-width: 0;
 }
-input:focus, textarea:focus { outline: 3px solid #bfe2ce; border-color: var(--primary); }
+input:focus, textarea:focus, select:focus { outline: 3px solid #bfe2ce; border-color: var(--primary); }
+select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6f66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .85rem center;
+}
+#sale-items { display: grid; gap: 1rem; }
+#sale-items .field-row { align-items: center; }
+#sale-items select { flex: 2; }
+#sale-items input { flex: 1; }
+#sale-items .button { flex-shrink: 0; }
+#sales .section-heading h2 { margin-bottom: 0; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .form-grid label { display: grid; gap: .4rem; font-weight: 700; }
 .full-width { grid-column: 1 / -1; }
@@ -92,4 +107,6 @@ dialog::backdrop { background: #10201899; }
     .topbar, .section-heading, .field-row { align-items: stretch; flex-direction: column; }
     .form-grid { grid-template-columns: 1fr; }
     .full-width { grid-column: auto; }
+    #sale-items .field-row { align-items: stretch; }
+    .form-actions { flex-wrap: wrap; }
 }

@@ -62,6 +62,30 @@ public class Product {
         this.active = false;
     }
 
+    public void addStock(int quantity) {
+        requirePositiveQuantity(quantity);
+        if (!active) throw new IllegalArgumentException("Produto inativo.");
+        if (quantity > Integer.MAX_VALUE - stockQuantity) {
+            throw new IllegalArgumentException("Quantidade excede o limite de estoque.");
+        }
+        stockQuantity += quantity;
+    }
+
+    public void removeStock(int quantity) {
+        requirePositiveQuantity(quantity);
+        if (!active) throw new IllegalArgumentException("Produto inativo.");
+        if (quantity > stockQuantity) throw new IllegalArgumentException("Estoque insuficiente para " + name + ".");
+        stockQuantity -= quantity;
+    }
+
+    public boolean isLowStock() {
+        return stockQuantity <= minimumStock;
+    }
+
+    private void requirePositiveQuantity(int quantity) {
+        if (quantity <= 0) throw new IllegalArgumentException("A quantidade deve ser inteira e positiva.");
+    }
+
     public Long getId() {
         return id;
     }

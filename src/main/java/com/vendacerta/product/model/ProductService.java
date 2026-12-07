@@ -31,7 +31,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse update(Long id, ProductCommand command) {
-        Product product = findActive(id);
+        Product product = findActiveForUpdate(id);
         ensureBarcodeAvailable(command.barcode(), id);
         product.update(
                 command.name(),
@@ -58,13 +58,18 @@ public class ProductService {
 
     @Transactional
     public void delete(Long id) {
-        Product product = findActive(id);
+        Product product = findActiveForUpdate(id);
         product.deactivate();
         productRepository.save(product);
     }
 
     private Product findActive(Long id) {
         return productRepository.findByIdAndActiveTrue(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+    private Product findActiveForUpdate(Long id) {
+        return productRepository.findActiveForUpdate(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 

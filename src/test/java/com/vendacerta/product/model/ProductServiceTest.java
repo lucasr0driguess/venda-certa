@@ -75,7 +75,7 @@ class ProductServiceTest {
     @Test
     void shouldDeactivateExistingProduct() {
         Product product = new Product("Café", "7891", null, new BigDecimal("18.90"), 0);
-        when(productRepository.findByIdAndActiveTrue(1L)).thenReturn(Optional.of(product));
+        when(productRepository.findActiveForUpdate(1L)).thenReturn(Optional.of(product));
 
         productService.delete(1L);
 

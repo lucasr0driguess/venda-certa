@@ -9,7 +9,7 @@
 - [x] 0.5 Confirmar que as quantidades serão exclusivamente inteiras e que produtos vendidos por peso ou quantidade fracionária permanecem fora desta mudança. **Requisitos:** RF06, RF09. **Verificação:** tipos de dados e validações refletem a decisão aprovada.
 - [x] 0.6 Definir e aprovar como os atores “funcionário” e “responsável” serão tratados nesta mudança, considerando que autenticação e autorização não possuem requisitos funcionais especificados. **Requisitos:** RF01–RF13. **Verificação:** fica explícito se os termos representam apenas atores dos cenários ou se uma nova especificação será necessária antes de implementar controle de acesso.
 - [ ] 0.7 Confirmar que cancelamento de venda e exportação de relatórios permanecem fora do escopo desta mudança, pois não existem requisitos aprovados para esses comportamentos. **Requisitos:** RF09–RF13. **Verificação:** nenhuma tarefa de implementação ou teste inclui cancelamento ou exportação.
-- [ ] 0.8 Definir e aprovar a estratégia técnica de concorrência para impedir estoque negativo em vendas simultâneas, sem alterar o comportamento funcional especificado. **Requisitos:** RF07, RF09. **Verificação:** o design identifica o mecanismo de controle, o limite transacional e o cenário de teste concorrente.
+- [x] 0.8 Definir e aprovar a estratégia técnica de concorrência para impedir estoque negativo em vendas simultâneas, sem alterar o comportamento funcional especificado. **Requisitos:** RF07, RF09. **Verificação:** o design identifica o mecanismo de controle, o limite transacional e o cenário de teste concorrente.
 
 ## 1. Estrutura base e persistência compartilhada
 
@@ -53,58 +53,58 @@
 
 ### 3.1 Model
 
-- [ ] 3.1.1 Implementar `StockMovement` com vínculo ao produto, tipo de movimento, quantidade inteira positiva e dados necessários para auditoria do saldo. **Requisitos:** RF06, RF07. **Depende de:** 2.1.1. **Verificação:** entradas e saídas podem ser distinguidas e vinculadas ao produto sem permitir quantidade inválida.
-- [ ] 3.1.2 Implementar repositórios de movimentação e consulta de saldo, com consultas parametrizadas. **Requisitos:** RF05, RF06, RF07. **Depende de:** 3.1.1. **Verificação:** saldo e histórico persistido correspondem às movimentações concluídas.
-- [ ] 3.1.3 Implementar serviço transacional de entrada que valide produto ativo e quantidade inteira positiva, registre a movimentação e atualize o saldo atomicamente. **Requisitos:** RF06, RF07. **Depende de:** 3.1.2. **Verificação:** sucesso atualiza movimento e saldo; falha não altera nenhum deles.
-- [ ] 3.1.4 Implementar serviço de consulta do estoque atual dos produtos ativos. **Requisitos:** RF05. **Depende de:** 2.1.3 e 3.1.2. **Verificação:** cada produto consultado apresenta seu saldo persistido correto.
-- [ ] 3.1.5 Implementar regra de estoque baixo usando `quantidade atual <= quantidade mínima`. **Requisitos:** RF08. **Depende de:** 2.1.1. **Verificação:** valores abaixo, iguais e acima do mínimo produzem as classificações especificadas.
-- [ ] 3.1.6 Implementar operação transacional reutilizável de saída de estoque, rejeitando saldo insuficiente e impedindo saldo negativo conforme a estratégia de concorrência aprovada. **Requisitos:** RF07, RF09. **Depende de:** 0.8, 3.1.2. **Verificação:** saída válida reduz o saldo; saída inválida ou concorrente não cria movimento parcial nem saldo negativo.
+- [x] 3.1.1 Implementar `StockMovement` com vínculo ao produto, tipo de movimento, quantidade inteira positiva e dados necessários para auditoria do saldo. **Requisitos:** RF06, RF07. **Depende de:** 2.1.1. **Verificação:** entradas e saídas podem ser distinguidas e vinculadas ao produto sem permitir quantidade inválida.
+- [x] 3.1.2 Implementar repositórios de movimentação e consulta de saldo, com consultas parametrizadas. **Requisitos:** RF05, RF06, RF07. **Depende de:** 3.1.1. **Verificação:** saldo e histórico persistido correspondem às movimentações concluídas.
+- [x] 3.1.3 Implementar serviço transacional de entrada que valide produto ativo e quantidade inteira positiva, registre a movimentação e atualize o saldo atomicamente. **Requisitos:** RF06, RF07. **Depende de:** 3.1.2. **Verificação:** sucesso atualiza movimento e saldo; falha não altera nenhum deles.
+- [x] 3.1.4 Implementar serviço de consulta do estoque atual dos produtos ativos. **Requisitos:** RF05. **Depende de:** 2.1.3 e 3.1.2. **Verificação:** cada produto consultado apresenta seu saldo persistido correto.
+- [x] 3.1.5 Implementar regra de estoque baixo usando `quantidade atual <= quantidade mínima`. **Requisitos:** RF08. **Depende de:** 2.1.1. **Verificação:** valores abaixo, iguais e acima do mínimo produzem as classificações especificadas.
+- [x] 3.1.6 Implementar operação transacional reutilizável de saída de estoque, rejeitando saldo insuficiente e impedindo saldo negativo conforme a estratégia de concorrência aprovada. **Requisitos:** RF07, RF09. **Depende de:** 0.8, 3.1.2. **Verificação:** saída válida reduz o saldo; saída inválida ou concorrente não cria movimento parcial nem saldo negativo.
 
 ### 3.2 Controller
 
-- [ ] 3.2.1 Implementar endpoint/ação de consulta de estoque com saldo atual e indicação de estoque baixo. **Requisitos:** RF05, RF08. **Depende de:** 3.1.4 e 3.1.5. **Verificação:** a resposta contém os valores e classificações calculados pelo Model.
-- [ ] 3.2.2 Implementar endpoints/ações de exibição e submissão de entrada, validando a estrutura dos dados e apresentando sucesso ou correções necessárias. **Requisitos:** RF06, RF07. **Depende de:** 3.1.3. **Verificação:** quantidades zero, negativas ou não inteiras são rejeitadas sem alteração de saldo.
+- [x] 3.2.1 Implementar endpoint/ação de consulta de estoque com saldo atual e indicação de estoque baixo. **Requisitos:** RF05, RF08. **Depende de:** 3.1.4 e 3.1.5. **Verificação:** a resposta contém os valores e classificações calculados pelo Model.
+- [x] 3.2.2 Implementar endpoints/ações de exibição e submissão de entrada, validando a estrutura dos dados e apresentando sucesso ou correções necessárias. **Requisitos:** RF06, RF07. **Depende de:** 3.1.3. **Verificação:** quantidades zero, negativas ou não inteiras são rejeitadas sem alteração de saldo.
 
 ### 3.3 View
 
-- [ ] 3.3.1 Criar consulta de estoque com produto, quantidade disponível e indicação visual de estoque baixo. **Requisitos:** RF05, RF08. **Depende de:** 3.2.1. **Verificação:** produtos abaixo, no limite e acima do mínimo são apresentados corretamente.
-- [ ] 3.3.2 Criar formulário de entrada com seleção de produto ativo, quantidade e mensagens de sucesso/erro. **Requisitos:** RF06, RF07. **Depende de:** 3.2.2. **Verificação:** entrada válida atualiza o saldo exibido e entrada inválida mantém o saldo anterior.
+- [x] 3.3.1 Criar consulta de estoque com produto, quantidade disponível e indicação visual de estoque baixo. **Requisitos:** RF05, RF08. **Depende de:** 3.2.1. **Verificação:** produtos abaixo, no limite e acima do mínimo são apresentados corretamente.
+- [x] 3.3.2 Criar formulário de entrada com seleção de produto ativo, quantidade e mensagens de sucesso/erro. **Requisitos:** RF06, RF07. **Depende de:** 3.2.2. **Verificação:** entrada válida atualiza o saldo exibido e entrada inválida mantém o saldo anterior.
 
 ### 3.4 Testes
 
-- [ ] 3.4.1 **Testes unitários:** cobrir validação de quantidade, soma de entrada, subtração de saída, bloqueio de saldo negativo e classificação de estoque baixo. **Requisitos:** RF06, RF07, RF08. **Verificação:** casos de zero, negativo, não inteiro, limite mínimo e saldo insuficiente passam.
-- [ ] 3.4.2 **Testes de integração:** cobrir persistência atômica de entrada e saída, rollback em falha e controle de concorrência aprovado. **Requisitos:** RF06, RF07, RF09. **Verificação:** nenhuma execução falha ou simultânea deixa saldo ou movimentação parcial.
-- [ ] 3.4.3 **Testes de integração MVC/HTTP:** cobrir consulta do estoque e registro de entrada com dados válidos e inválidos. **Requisitos:** RF05–RF08. **Verificação:** respostas, mensagens e estado persistido correspondem a cada cenário.
-- [ ] 3.4.4 **Testes de aceitação:** automatizar todos os cenários de RF05, RF06, RF07 e RF08. **Depende de:** 3.4.1–3.4.3. **Verificação:** cada cenário possui evidência de execução e resultado esperado.
+- [x] 3.4.1 **Testes unitários:** cobrir validação de quantidade, soma de entrada, subtração de saída, bloqueio de saldo negativo e classificação de estoque baixo. **Requisitos:** RF06, RF07, RF08. **Verificação:** casos de zero, negativo, não inteiro, limite mínimo e saldo insuficiente passam.
+- [x] 3.4.2 **Testes de integração:** cobrir persistência atômica de entrada e saída, rollback em falha e controle de concorrência aprovado. **Requisitos:** RF06, RF07, RF09. **Verificação:** nenhuma execução falha ou simultânea deixa saldo ou movimentação parcial.
+- [x] 3.4.3 **Testes de integração MVC/HTTP:** cobrir consulta do estoque e registro de entrada com dados válidos e inválidos. **Requisitos:** RF05–RF08. **Verificação:** respostas, mensagens e estado persistido correspondem a cada cenário.
+- [x] 3.4.4 **Testes de aceitação:** automatizar todos os cenários de RF05, RF06, RF07 e RF08. **Depende de:** 3.4.1–3.4.3. **Verificação:** cada cenário possui evidência de execução e resultado esperado.
 
 ## 4. Módulo de gerenciamento de vendas
 
 ### 4.1 Model
 
-- [ ] 4.1.1 Implementar `Sale` com data, itens obrigatórios e total monetário de precisão fixa. **Requisitos:** RF09, RF10, RF11. **Depende de:** 2.1.1. **Verificação:** uma venda sem itens é inválida e o total representa a soma de seus itens.
-- [ ] 4.1.2 Implementar `SaleItem` com vínculo à venda e ao produto, quantidade inteira positiva e cópia imutável do preço unitário aplicado. **Requisitos:** RF09, RF10, RF04. **Depende de:** 4.1.1. **Verificação:** alteração posterior do preço ou exclusão lógica do produto não altera o item histórico.
-- [ ] 4.1.3 Implementar repositórios de venda e itens com carregamento dos detalhes necessários ao histórico. **Requisitos:** RF09, RF11. **Depende de:** 4.1.1 e 4.1.2. **Verificação:** uma venda persistida pode ser recuperada com data, itens, preços e total.
-- [ ] 4.1.4 Implementar cálculo do subtotal de cada item e do total da venda com `BigDecimal`/representação fixa aprovada. **Requisitos:** RF10. **Depende de:** 4.1.2. **Verificação:** o exemplo de 2 × R$ 10,00 mais 3 × R$ 5,00 resulta em R$ 35,00.
-- [ ] 4.1.5 Implementar serviço transacional de venda que valide produtos ativos, quantidades e estoque de todos os itens antes de persistir venda, itens, saídas e novos saldos. **Requisitos:** RF07, RF09, RF10. **Depende de:** 3.1.6, 4.1.3 e 4.1.4. **Verificação:** qualquer item inválido ou sem estoque provoca rollback integral.
-- [ ] 4.1.6 Implementar serviço de histórico de vendas com retorno de data, itens e total e estado explícito para histórico vazio. **Requisitos:** RF11. **Depende de:** 4.1.3. **Verificação:** histórico preenchido e vazio são distinguíveis para apresentação.
+- [x] 4.1.1 Implementar `Sale` com data, itens obrigatórios e total monetário de precisão fixa. **Requisitos:** RF09, RF10, RF11. **Depende de:** 2.1.1. **Verificação:** uma venda sem itens é inválida e o total representa a soma de seus itens.
+- [x] 4.1.2 Implementar `SaleItem` com vínculo à venda e ao produto, quantidade inteira positiva e cópia imutável do preço unitário aplicado. **Requisitos:** RF09, RF10, RF04. **Depende de:** 4.1.1. **Verificação:** alteração posterior do preço ou exclusão lógica do produto não altera o item histórico.
+- [x] 4.1.3 Implementar repositórios de venda e itens com carregamento dos detalhes necessários ao histórico. **Requisitos:** RF09, RF11. **Depende de:** 4.1.1 e 4.1.2. **Verificação:** uma venda persistida pode ser recuperada com data, itens, preços e total.
+- [x] 4.1.4 Implementar cálculo do subtotal de cada item e do total da venda com `BigDecimal`/representação fixa aprovada. **Requisitos:** RF10. **Depende de:** 4.1.2. **Verificação:** o exemplo de 2 × R$ 10,00 mais 3 × R$ 5,00 resulta em R$ 35,00.
+- [x] 4.1.5 Implementar serviço transacional de venda que valide produtos ativos, quantidades e estoque de todos os itens antes de persistir venda, itens, saídas e novos saldos. **Requisitos:** RF07, RF09, RF10. **Depende de:** 3.1.6, 4.1.3 e 4.1.4. **Verificação:** qualquer item inválido ou sem estoque provoca rollback integral.
+- [x] 4.1.6 Implementar serviço de histórico de vendas com retorno de data, itens e total e estado explícito para histórico vazio. **Requisitos:** RF11. **Depende de:** 4.1.3. **Verificação:** histórico preenchido e vazio são distinguíveis para apresentação.
 
 ### 4.2 Controller
 
-- [ ] 4.2.1 Implementar endpoints/ações para montar e submeter venda com um ou mais itens, validando a estrutura da entrada e delegando regras ao serviço. **Requisitos:** RF09, RF10. **Depende de:** 4.1.5. **Verificação:** venda válida confirma o total; qualquer item inválido retorna mensagem sem alteração parcial.
-- [ ] 4.2.2 Implementar endpoints/ações de histórico e detalhe de venda. **Requisitos:** RF11. **Depende de:** 4.1.6. **Verificação:** a consulta apresenta data, itens e total ou informa histórico vazio.
+- [x] 4.2.1 Implementar endpoints/ações para montar e submeter venda com um ou mais itens, validando a estrutura da entrada e delegando regras ao serviço. **Requisitos:** RF09, RF10. **Depende de:** 4.1.5. **Verificação:** venda válida confirma o total; qualquer item inválido retorna mensagem sem alteração parcial.
+- [x] 4.2.2 Implementar endpoints/ações de histórico e detalhe de venda. **Requisitos:** RF11. **Depende de:** 4.1.6. **Verificação:** a consulta apresenta data, itens e total ou informa histórico vazio.
 
 ### 4.3 View
 
-- [ ] 4.3.1 Criar interface de registro de venda com inclusão de múltiplos produtos ativos, quantidades e apresentação do total calculado pelo sistema. **Requisitos:** RF09, RF10. **Depende de:** 4.2.1. **Verificação:** permite ao menos um item, múltiplos itens e correção de erros de quantidade/estoque.
-- [ ] 4.3.2 Criar histórico e detalhe de vendas com data, itens, preços aplicados e total, incluindo estado vazio. **Requisitos:** RF11. **Depende de:** 4.2.2. **Verificação:** os dois cenários de RF11 são observáveis na interface.
+- [x] 4.3.1 Criar interface de registro de venda com inclusão de múltiplos produtos ativos, quantidades e apresentação do total calculado pelo sistema. **Requisitos:** RF09, RF10. **Depende de:** 4.2.1. **Verificação:** permite ao menos um item, múltiplos itens e correção de erros de quantidade/estoque.
+- [x] 4.3.2 Criar histórico e detalhe de vendas com data, itens, preços aplicados e total, incluindo estado vazio. **Requisitos:** RF11. **Depende de:** 4.2.2. **Verificação:** os dois cenários de RF11 são observáveis na interface.
 
 ### 4.4 Testes
 
-- [ ] 4.4.1 **Testes unitários:** cobrir itens obrigatórios, quantidades positivas, cálculo monetário, cópia do preço unitário e validação de estoque. **Requisitos:** RF09, RF10. **Verificação:** casos unitários e múltiplos, limites e exemplo monetário especificado passam.
-- [ ] 4.4.2 **Testes de integração:** cobrir transação completa de venda, atualização de todos os saldos, criação das saídas e rollback integral por estoque insuficiente ou falha. **Requisitos:** RF07, RF09. **Verificação:** venda, itens, movimentos e saldos sempre são confirmados ou revertidos juntos.
-- [ ] 4.4.3 **Testes de integração:** simular vendas concorrentes sobre o mesmo produto conforme a estratégia aprovada. **Requisitos:** RF07, RF09. **Verificação:** o total vendido nunca excede o saldo inicial e nenhum saldo fica negativo.
-- [ ] 4.4.4 **Testes de integração MVC/HTTP:** cobrir registro de venda e consulta de histórico/detalhe. **Requisitos:** RF09–RF11. **Verificação:** respostas, mensagens e banco correspondem aos cenários de sucesso, erro e vazio.
-- [ ] 4.4.5 **Testes de aceitação:** automatizar todos os cenários de RF09, RF10 e RF11, incluindo venda com múltiplos produtos e preservação do preço histórico. **Depende de:** 4.4.1–4.4.4. **Verificação:** cada cenário possui evidência de execução e resultado esperado.
+- [x] 4.4.1 **Testes unitários:** cobrir itens obrigatórios, quantidades positivas, cálculo monetário, cópia do preço unitário e validação de estoque. **Requisitos:** RF09, RF10. **Verificação:** casos unitários e múltiplos, limites e exemplo monetário especificado passam.
+- [x] 4.4.2 **Testes de integração:** cobrir transação completa de venda, atualização de todos os saldos, criação das saídas e rollback integral por estoque insuficiente ou falha. **Requisitos:** RF07, RF09. **Verificação:** venda, itens, movimentos e saldos sempre são confirmados ou revertidos juntos.
+- [x] 4.4.3 **Testes de integração:** simular vendas concorrentes sobre o mesmo produto conforme a estratégia aprovada. **Requisitos:** RF07, RF09. **Verificação:** o total vendido nunca excede o saldo inicial e nenhum saldo fica negativo.
+- [x] 4.4.4 **Testes de integração MVC/HTTP:** cobrir registro de venda e consulta de histórico/detalhe. **Requisitos:** RF09–RF11. **Verificação:** respostas, mensagens e banco correspondem aos cenários de sucesso, erro e vazio.
+- [x] 4.4.5 **Testes de aceitação:** automatizar todos os cenários de RF09, RF10 e RF11, incluindo venda com múltiplos produtos e preservação do preço histórico. **Depende de:** 4.4.1–4.4.4. **Verificação:** cada cenário possui evidência de execução e resultado esperado.
 
 ## 5. Módulo de gerenciamento de relatórios
 

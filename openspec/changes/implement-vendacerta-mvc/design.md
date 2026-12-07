@@ -171,6 +171,16 @@ aceitação. Esta mudança não implementará autenticação nem autorização.
 
 ## Risks / Trade-offs
 
+### Concorrência aprovada para Estoque e Vendas
+
+Entradas e vendas adquirem bloqueio pessimista de escrita nos produtos ativos.
+Vendas adquirem os bloqueios em ordem crescente de identificador, agrupando
+quantidades de itens repetidos antes da validação. Os bloqueios permanecem até
+o fim da transação. Venda, itens, movimentos e saldos são confirmados juntos;
+qualquer falha provoca rollback integral. O teste concorrente executará duas
+vendas disputando um saldo insuficiente para ambas, verificando que apenas
+uma é confirmada e que nenhum movimento parcial ou saldo negativo permanece.
+
 - Uma arquitetura MVC monolítica facilita a implementação inicial, mas poderá exigir reorganização conforme o crescimento do sistema.
 - A manutenção da quantidade atual em estoque exige consistência entre o saldo e as movimentações registradas.
 - A exclusão lógica exige filtros nas consultas de produtos ativos.
